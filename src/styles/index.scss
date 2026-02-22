@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'PT Sans', sans-serif;
+  background: #f4f5f9;
+  color: #42567a;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding-inline: clamp(0px, 2vw, 24px);
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-inline: 0;
+  }
+}
+
+

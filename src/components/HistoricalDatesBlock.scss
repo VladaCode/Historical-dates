@@ -1,0 +1,558 @@
+.dates-block {
+  --bg-color: #f4f5f9;
+  --text-main: #42567A;
+  --line-color: rgba(66, 86, 122, 0.12);
+  --circle-line: rgba(66, 86, 122, 0.2);
+  --accent-blue: #3877EE;
+  --accent-pink: #EF5DA8;
+  --circle-rotation: 0deg;
+  --circle-rotation-inverse: 0deg;
+
+  position: relative;
+  width: min(100%, 1440px);
+  min-height: 900px;
+  margin: 0 auto;
+  padding: 120px 80px 64px;
+  border-left: 1px solid var(--line-color);
+  border-right: 1px solid var(--line-color);
+  background: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'PT Sans', sans-serif;
+  overflow: hidden;
+}
+
+.dates-block::before,
+.dates-block::after {
+  content: '';
+  position: absolute;
+  background: var(--line-color);
+  pointer-events: none;
+}
+
+.dates-block::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
+.dates-block::after {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.dates-block__title {
+  position: relative;
+  z-index: 4;
+  max-width: 380px;
+  margin: 0;
+  font-size: 56px;
+  line-height: 120%;
+  letter-spacing: -0.02em;
+}
+
+.dates-block__title::before {
+  content: '';
+  position: absolute;
+  left: -79px;
+  top: 6px;
+  width: 5px;
+  height: 120px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #3877ee 0%, #ef5da8 100%);
+}
+
+.dates-block__years {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4.6vw, 74px);
+  transform: translate(-50%, -52%);
+  pointer-events: none;
+}
+
+.dates-block__year {
+  font-size: 200px;
+  line-height: 0.88;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.dates-block__year--start {
+  color: var(--accent-blue);
+}
+
+.dates-block__year--end {
+  color: var(--accent-pink);
+}
+
+.dates-block__circle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  width: clamp(350px, 41.7vw, 600px);
+  aspect-ratio: 1;
+  border: 1px solid var(--circle-line);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.dates-block__points {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--circle-rotation));
+  transform-origin: center;
+}
+
+.dates-block__point {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  transform: translate(-50%, -50%) rotate(var(--circle-rotation-inverse));
+  cursor: pointer;
+}
+
+.dates-block__point-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: #42567a;
+  color: transparent;
+  transition:
+    width 0.3s ease,
+    height 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    color 0.2s ease;
+}
+
+.dates-block__point-index {
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 400;
+  transition: opacity 0.2s ease;
+}
+
+.dates-block__point.is-expanded .dates-block__point-body {
+  width: 56px;
+  height: 56px;
+  border-color: rgba(48, 62, 88, 0.35);
+  background: var(--bg-color);
+  color: var(--text-main);
+}
+
+.dates-block__point.is-expanded .dates-block__point-index {
+  opacity: 1;
+}
+
+.dates-block__point.is-active .dates-block__point-body {
+  box-shadow: 0 2px 12px rgba(66, 86, 122, 0.12);
+}
+
+.dates-block__point-label {
+  position: absolute;
+  left: calc(100% + 18px);
+  top: 50%;
+  opacity: 0;
+  transform: translate(8px, -50%);
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.dates-block__point.is-active .dates-block__point-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.dates-block.is-transitioning .dates-block__point-label {
+  opacity: 0;
+}
+
+.dates-block__period-controls {
+  position: absolute;
+  left: 80px;
+  top: calc(55% + 132px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dates-block__period-counter {
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.dates-block__period-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.dates-block__period-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  margin: 0;
+  border: 1px solid rgba(66, 86, 122, 0.5);
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(66, 86, 122, 0.85);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dates-block__period-button:hover {
+  background: #ffffff;
+  border-color: rgba(66, 86, 122, 0.75);
+  color: var(--text-main);
+}
+
+.dates-block__arrow {
+  display: block;
+}
+
+.dates-block__events {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  bottom: 54px;
+  z-index: 6;
+}
+
+.dates-block__events-swiper {
+  overflow: visible;
+}
+
+.dates-block__events-swiper .swiper-slide {
+  height: auto;
+}
+
+.dates-block__event-card {
+  margin: 0;
+  max-width: 320px;
+}
+
+.dates-block__event-year {
+  margin: 0 0 14px;
+  font-family: 'PT Sans', sans-serif;
+  font-size: 25px;
+  line-height: 120%;
+  color: var(--accent-blue);
+}
+
+.dates-block__event-description {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.38;
+  color: var(--text-main);
+}
+
+.dates-block__events-button {
+  position: absolute;
+  top: 50%;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--accent-blue);
+  box-shadow: 0 0 15px rgba(56, 119, 238, 0.22);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.dates-block__events-button--prev {
+  left: -56px;
+}
+
+.dates-block__events-button--next {
+  right: -56px;
+}
+
+.dates-block__events-button.is-disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dates-block__mobile-pagination {
+  display: none;
+}
+
+.dates-block__mobile-dot {
+  display: none;
+}
+
+.dates-block--empty {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dates-block__empty-text {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+@media (max-width: 1400px) {
+  .dates-block {
+    padding-inline: 56px;
+  }
+
+  .dates-block__title::before {
+    left: -46px;
+    height: 104px;
+  }
+
+  .dates-block__period-controls {
+    left: 56px;
+  }
+
+  .dates-block__events {
+    left: 56px;
+    right: 56px;
+  }
+
+  .dates-block__events-button--prev {
+    left: -40px;
+  }
+
+  .dates-block__events-button--next {
+    right: -40px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .dates-block {
+    min-height: 820px;
+    padding-top: 96px;
+  }
+
+  .dates-block__title {
+    max-width: 300px;
+  }
+
+  .dates-block__period-controls {
+    top: calc(50% + 116px);
+  }
+
+  .dates-block__event-description {
+    line-height: 1.32;
+  }
+}
+
+@media (max-width: 900px) {
+  .dates-block {
+    min-height: 760px;
+    padding: 80px 24px 36px;
+  }
+
+  .dates-block__title::before {
+    left: -24px;
+    width: 4px;
+    height: 84px;
+  }
+
+  .dates-block__period-controls {
+    left: 24px;
+    top: calc(50% + 102px);
+  }
+
+  .dates-block__period-actions {
+    gap: 14px;
+  }
+
+  .dates-block__period-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .dates-block__events {
+    left: 24px;
+    right: 24px;
+    bottom: 28px;
+  }
+
+  .dates-block__events-button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .dates-block__events-button--prev {
+    left: -16px;
+  }
+
+  .dates-block__events-button--next {
+    right: -16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dates-block {
+    width: min(100%, 320px);
+    min-height: 568px;
+    padding: 88px 20px 28px;
+    border-left: none;
+    border-right: none;
+  }
+
+  .dates-block::before,
+  .dates-block::after {
+    display: none;
+  }
+
+  .dates-block__title {
+    max-width: 132px;
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .dates-block__title::before {
+    display: none;
+  }
+
+  .dates-block__years {
+    position: static;
+    transform: none;
+    justify-content: flex-start;
+    gap: 18px;
+    margin-top: 56px;
+  }
+
+  .dates-block__year {
+    font-size: 56px;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+
+  .dates-block__circle {
+    display: none;
+  }
+
+  .dates-block__period-controls {
+    position: absolute;
+    left: 20px;
+    top: auto;
+    bottom: 17px;
+    gap: 9px;
+  }
+
+  .dates-block__period-counter {
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .dates-block__period-actions {
+    gap: 8px;
+  }
+
+  .dates-block__period-button {
+    width: 25px;
+    height: 25px;
+    border-color: rgba(66, 86, 122, 0.5);
+  }
+
+  .dates-block__arrow {
+    width: 6px;
+    height: 8px;
+  }
+
+  .dates-block__events {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin-top: 58px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(66, 86, 122, 0.12);
+  }
+
+  .dates-block__events-swiper {
+    overflow: hidden;
+  }
+
+  .dates-block__events-button {
+    display: none;
+  }
+
+  .dates-block__event-card {
+    max-width: none;
+    min-height: 132px;
+  }
+
+  .dates-block__event-year {
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .dates-block__event-description {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .dates-block__events-swiper .swiper-slide-active .dates-block__event-year {
+    color: var(--accent-blue);
+  }
+
+  .dates-block__events-swiper .swiper-slide-active .dates-block__event-description {
+    color: var(--text-main);
+  }
+
+  .dates-block__mobile-pagination {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 8;
+    display: flex;
+    gap: 10px;
+  }
+
+  .dates-block__mobile-dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border: none;
+    border-radius: 50%;
+    padding: 0;
+    background: rgba(66, 86, 122, 0.35);
+  }
+
+  .dates-block__mobile-dot.is-active {
+    background: #42567a;
+  }
+}
+
+
+
